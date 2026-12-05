@@ -1,0 +1,240 @@
+{
+  "version": "2.0.0",
+  "updated": "2026-11",
+  "default_profile": "skkn_gdpt",
+  "profiles": {
+    "skkn_gdpt": {
+      "name": "SKKN Ngành Giáo dục chuẩn NĐ 13/2012 & TT 67/2026/TT-BGDĐT",
+      "blind_review_default": true,
+      "min_pages": 12,
+      "max_pages": 35,
+      "max_theory_ratio": 0.25,
+      "min_solution_ratio": 0.55,
+      "pillars": {
+        "novelty_creativity": {
+          "label": "1. Tính mới & Tính sáng tạo (Nhóm D)",
+          "max_points": 30,
+          "min_pass_ratio": 0.5,
+          "groups": ["D"]
+        },
+        "effectiveness_evidence": {
+          "label": "2. Hiệu quả thiết thực, Thực nghiệm & Minh chứng (Nhóm F)",
+          "max_points": 35,
+          "min_pass_ratio": 0.5,
+          "groups": ["F"]
+        },
+        "scientific_scalability": {
+          "label": "3. Tính khoa học, Trục logic, Chuẩn CT & Nhân rộng (Nhóm C, E, H)",
+          "max_points": 25,
+          "min_pass_ratio": 0.4,
+          "groups": ["C", "E", "H"]
+        },
+        "format_compliance": {
+          "label": "4. Hình thức trình bày, Thể thức & Pháp lý hồ sơ (Nhóm A, B)",
+          "max_points": 10,
+          "min_pass_ratio": 0.4,
+          "groups": ["A", "B"]
+        }
+      },
+      "grades": [
+        {"min": 85, "label": "Xuất sắc (Loại A)", "code": "A"},
+        {"min": 70, "label": "Khá (Loại B)", "code": "B"},
+        {"min": 50, "label": "Đạt (Loại C)", "code": "C"},
+        {"min": 0,  "label": "Không đạt", "code": "F"}
+      ]
+    },
+    "skkn_cap_tinh": {
+      "name": "SKKN Xét Cấp Tỉnh / Sở GD&ĐT & NCKHSPƯD (Chuẩn phân hóa Loại A)",
+      "blind_review_default": true,
+      "min_pages": 15,
+      "max_pages": 35,
+      "max_theory_ratio": 0.20,
+      "min_solution_ratio": 0.60,
+      "require_advanced_stats": true,
+      "pillars": {
+        "novelty_creativity": {
+          "label": "1. Tính mới & Tính sáng tạo (Nhóm D)",
+          "max_points": 30,
+          "min_pass_ratio": 0.5,
+          "groups": ["D"]
+        },
+        "effectiveness_evidence": {
+          "label": "2. Hiệu quả thiết thực, Thực nghiệm nâng cao & Minh chứng (Nhóm F)",
+          "max_points": 35,
+          "min_pass_ratio": 0.5,
+          "groups": ["F"]
+        },
+        "scientific_scalability": {
+          "label": "3. Tính khoa học, Trục logic, Chuẩn CT & Nhân rộng (Nhóm C, E, H)",
+          "max_points": 25,
+          "min_pass_ratio": 0.4,
+          "groups": ["C", "E", "H"]
+        },
+        "format_compliance": {
+          "label": "4. Hình thức trình bày, Thể thức & Pháp lý hồ sơ (Nhóm A, B)",
+          "max_points": 10,
+          "min_pass_ratio": 0.4,
+          "groups": ["A", "B"]
+        }
+      },
+      "grades": [
+        {"min": 85, "label": "Xuất sắc (Loại A - Đủ chuẩn đề nghị cấp Tỉnh/Sở)", "code": "A"},
+        {"min": 70, "label": "Khá (Loại B)", "code": "B"},
+        {"min": 50, "label": "Đạt (Loại C)", "code": "C"},
+        {"min": 0,  "label": "Không đạt", "code": "F"}
+      ]
+    },
+    "bien_phap_gvdg": {
+      "name": "Báo cáo Biện pháp Giáo viên dạy giỏi (Thông tư 22/2019/TT-BGDĐT)",
+      "blind_review_default": false,
+      "min_pages": 6,
+      "max_pages": 18,
+      "max_theory_ratio": 0.15,
+      "min_solution_ratio": 0.65,
+      "pillars": {
+        "novelty_creativity": {
+          "label": "1. Tính phù hợp, Sáng tạo & Giải quyết vấn đề thực tế lớp học",
+          "max_points": 30,
+          "min_pass_ratio": 0.5,
+          "groups": ["D"]
+        },
+        "effectiveness_evidence": {
+          "label": "2. Hiệu quả áp dụng thực tế & Minh chứng xác nhận tại cơ sở",
+          "max_points": 40,
+          "min_pass_ratio": 0.5,
+          "groups": ["F"]
+        },
+        "scientific_scalability": {
+          "label": "3. Cấu trúc sư phạm, Chuẩn GDPT 2018 & Khả năng nhân rộng",
+          "max_points": 20,
+          "min_pass_ratio": 0.4,
+          "groups": ["C", "E", "H"]
+        },
+        "format_compliance": {
+          "label": "4. Hình thức báo cáo & Sẵn sàng trình bày bảo vệ (≤ 30 phút)",
+          "max_points": 10,
+          "min_pass_ratio": 0.4,
+          "groups": ["A", "B"]
+        }
+      },
+      "grades": [
+        {"min": 85, "label": "Xuất sắc (Đạt chuẩn dự thi cao)", "code": "A"},
+        {"min": 70, "label": "Khá (Đạt yêu cầu Hội thi)", "code": "B"},
+        {"min": 55, "label": "Đạt mức cơ bản (Cần hoàn thiện thêm)", "code": "C"},
+        {"min": 0,  "label": "Chưa đạt", "code": "F"}
+      ]
+    },
+    "skkn_da_nganh": {
+      "name": "Sáng kiến Đa ngành / Hành chính / Kỹ thuật (Phụ lục I – TT 18/2013/TT-BKHCN)",
+      "blind_review_default": false,
+      "min_pages": 5,
+      "max_pages": 40,
+      "max_theory_ratio": 0.25,
+      "min_solution_ratio": 0.55,
+      "pillars": {
+        "novelty_creativity": {
+          "label": "1. Tính mới & Cải tiến kỹ thuật/quản lý/tác nghiệp (Điều 4 NĐ 13)",
+          "max_points": 30,
+          "min_pass_ratio": 0.5,
+          "groups": ["D"]
+        },
+        "effectiveness_evidence": {
+          "label": "2. Lợi ích kinh tế - xã hội thiết thực & Minh chứng áp dụng",
+          "max_points": 40,
+          "min_pass_ratio": 0.5,
+          "groups": ["F"]
+        },
+        "scientific_scalability": {
+          "label": "3. Khả năng áp dụng, Nhân rộng & Điều kiện triển khai",
+          "max_points": 20,
+          "min_pass_ratio": 0.4,
+          "groups": ["C", "H"]
+        },
+        "format_compliance": {
+          "label": "4. Thể thức Đơn yêu cầu công nhận sáng kiến (Phụ lục I TT 18)",
+          "max_points": 10,
+          "min_pass_ratio": 0.4,
+          "groups": ["A", "B"]
+        }
+      },
+      "grades": [
+        {"min": 85, "label": "Loại A (Đề nghị công nhận phạm vi Tỉnh/Bộ)", "code": "A"},
+        {"min": 70, "label": "Loại B (Đạt tốt cấp cơ sở)", "code": "B"},
+        {"min": 50, "label": "Loại C (Đạt cấp cơ sở)", "code": "C"},
+        {"min": 0,  "label": "Không công nhận", "code": "F"}
+      ]
+    },
+    "khanh_hoa_2026": {
+      "name": "SKKN Chuẩn Khánh Hòa / Vạn Ninh 2026 (Dàn ý 1395 Chính quyền 2 cấp + Biểu điểm Phụ lục 3 06/2026)",
+      "blind_review_default": false,
+      "min_pages": 12,
+      "max_pages": 35,
+      "max_theory_ratio": 0.25,
+      "min_solution_ratio": 0.55,
+      "pillars": {
+        "novelty_creativity": {
+          "label": "1. Tính mới (Nhóm D)",
+          "max_points": 30,
+          "min_pass_ratio": 0.5,
+          "groups": ["D"]
+        },
+        "effectiveness_evidence": {
+          "label": "4. Tính hiệu quả (Nhóm F)",
+          "max_points": 30,
+          "min_pass_ratio": 0.5,
+          "groups": ["F"]
+        },
+        "scientific_scalability": {
+          "label": "2–3. Tính khoa học [10đ] & Ứng dụng, nhân rộng [20đ] (Nhóm C, E, H)",
+          "max_points": 30,
+          "min_pass_ratio": 0.4,
+          "groups": ["C", "E", "H"]
+        },
+        "format_compliance": {
+          "label": "II. Hình thức & Thể thức bìa (Nhóm A, B)",
+          "max_points": 10,
+          "min_pass_ratio": 0.4,
+          "groups": ["A", "B"]
+        }
+      },
+      "grades": [
+        {"min": 91, "label": "Xuất sắc (Đơn vị cơ sở — Đề xuất Tỉnh hoặc ngoài tỉnh)", "code": "A"},
+        {"min": 81, "label": "Tốt (Đơn vị cơ sở — Đề xuất Cấp xã)", "code": "B"},
+        {"min": 65, "label": "Khá (Đơn vị cơ sở)", "code": "B2"},
+        {"min": 50, "label": "Đạt yêu cầu (Đơn vị cơ sở)", "code": "C"},
+        {"min": 0,  "label": "Không đạt yêu cầu", "code": "F"}
+      ],
+      "local_rules": {
+        "blind_review_default": false,
+        "allow_coauthors": false,
+        "cover_fields": [
+          "tên cơ quan chủ quản (UBND xã/phường hoặc Sở GD&ĐT)",
+          "tên đơn vị, tổ, phòng (khoa)",
+          "tên sáng kiến",
+          "tên tác giả",
+          "chức danh",
+          "năm thực hiện"
+        ],
+        "outline_style": "khanh_hoa_1395",
+        "required_subsections": {
+          "giat_thuyet": true,
+          "chu_dau_tu": true,
+          "solution_goal": true,
+          "solution_type": true,
+          "solution_pros_cons": true,
+          "luan_de_luan_chung": true
+        },
+        "council_frame_position": "front",
+        "include_sub_cover": true,
+        "typography": {
+          "font": "Times New Roman",
+          "font_size_pt": 14,
+          "line_spacing": "single_6pt",
+          "margins_cm": {"top": 2.0, "bottom": 2.0, "left": 3.0, "right": 2.0}
+        },
+        "min_external_units": 2,
+        "two_tier_gov_warning": "Đã cập nhật thẩm quyền UBND Xã/Phường & Sở GD&ĐT theo Chính quyền địa phương 2 cấp (không ghi UBND Huyện / Phòng GD&ĐT cũ)."
+      }
+    }
+  }
+}

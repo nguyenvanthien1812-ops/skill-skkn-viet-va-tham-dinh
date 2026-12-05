@@ -1,0 +1,41 @@
+# ─── BẢO MẬT & BẢN QUYỀN (TUYỆT ĐỐI KHÔNG ĐẨY LÊN GITHUB) ─────────────────────
+QUAN_LY_BAN_QUYEN_TAC_GIA/
+*.pem
+private_key.pem
+license.key
+danh_sach_license_da_cap.json
+machine_id.txt
+MA_MAY_CUA_BAN.txt
+config.json
+github_config.json
+
+# ─── PYTHON CACHE ────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+
+# ─── FILE TẠM WORD & BẢN XUẤT ĐỀ ──────────────────────────────────────────────
+~$*.docx
+~$_*.docx
+_temp_*.docx
+*_DE_HOC_SINH_*.docx
+*_LOI_GIAI_*.docx
+*_WORD_EQ*.docx
+*_MATHTYPE_*.docx
+hinh_ve_*/
+bo_*_ma_de*/
+*.xlsx
+*.zip
+*.log
+*.tmp
+de301_imgs/
+de302_imgs/
+de_vat_ly_goc_imgs/
+extracted_301/
+extracted_302/
+dist/
