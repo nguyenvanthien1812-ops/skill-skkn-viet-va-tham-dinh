@@ -218,7 +218,8 @@ def download_zip_and_update(zip_url: str) -> tuple[list[str], list[str]]:
 def main():
     parser = argparse.ArgumentParser(description="Cập nhật Bộ Skill Viết & Thẩm định SKKN từ GitHub")
     parser.add_argument("--check-only", action="store_true", help="Chỉ kiểm tra phiên bản, không cập nhật")
-    parser.add_argument("--force", action="store_true", help="Buộc cập nhật dù đang là bản mới nhất")
+    parser.add_argument("--yes", "-y", action="store_true", help="Tự động đồng ý cập nhật khi có phiên bản mới (không chờ nhập bàn phím)")
+    parser.add_argument("--force", action="store_true", help="Buộc cập nhật lại dù đang là bản mới nhất")
     args = parser.parse_args()
 
     print("=" * 68)
@@ -257,7 +258,7 @@ def main():
     for item in remote_data.get("changelog", {}).get(remote_ver, []):
         print(f"    + {item}")
 
-    if not args.force:
+    if not (args.force or args.yes):
         confirm = input("\n  Cập nhật ngay bây giờ? [Y/n] (Nhấn Enter để đồng ý): ").strip().upper()
         if confirm and confirm not in ("Y", "YES"):
             print("  Đã hủy tiến trình cập nhật.")

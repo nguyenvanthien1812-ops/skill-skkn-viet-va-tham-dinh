@@ -55,4 +55,4 @@ Bộ công cụ kết hợp **Động cơ Pháp y Tài liệu, OCR Thị giác �
 
 - **Kho cập nhật chính thức (Public):** https://github.com/nguyenvanthien1812-ops/skill-skkn-viet-va-tham-dinh
 - **Kích hoạt lần đầu (3 bước):** Chạy `CAI_DAT_TU_DONG.bat` -> chạy `LAY_MA_MAY.bat` lấy mã máy gửi Tác giả -> chạy `KICH_HOAT_BAN_QUYEN.bat` dán Key -> chạy `NAP_TAT_CA_VAO_ANTIGRAVITY.bat`.
-- **Cập nhật 1-Click về sau:** Chỉ cần nhấp đúp **`CAP_NHAT_TU_DONG.bat`** (tải bản nâng cấp từ GitHub Public, giữ nguyên `license.key` và tự đồng bộ vào Antigravity).
+- **Cập nhật về sau (1-Click hoặc 1 câu nói):** Nhấp đúp **`CAP_NHAT_TU_DONG.bat`** hoặc nhắn ngay trong Antigravity: **`"Cập nhật cho tôi tính năng từ repo https://github.com/nguyenvanthien1812-ops/skill-skkn-viet-va-tham-dinh"`** (tự tải bản mới, giữ nguyên `license.key` và tự đồng bộ lại; vẫn khóa RSA chặt chẽ theo mã máy).

@@ -3,7 +3,7 @@ name: tham-dinh-sang-kien-kinh-nghiem
 description: >-
   Chuyên gia Thẩm định, Chấm điểm phản biện và Nâng cấp Sáng kiến kinh nghiệm (SKKN) & Báo cáo Biện pháp Giáo viên dạy giỏi chuẩn 65 Tiêu chí Vàng v4.0 (A01–H06), cập nhật khung pháp lý mới nhất đến 11/2026 (Nghị định 13/2012/NĐ-CP, Thông tư 18/2013/TT-BKHCN, Luật KHCN & ĐMST 93/2025/QH15, Luật BVDLCN 91/2025/QH15, Nghị định 368/2026/NĐ-CP, Thông tư 25/2026/TT-BNV, Thông tư 67/2026/TT-BGDĐT, Thông tư 22/2019/TT-BGDĐT, Quyết định 2557/QĐ-BKHCN và Chính quyền địa phương 2 cấp).
   Tích hợp Động cơ Pháp y AI 7 lớp, OCR Ngoại tuyến RapidOCR (đọc cả PDF bản scan ảnh & quét chữ trong ảnh nhúng), Thị giác OpenCV phát hiện dấu đỏ trường/mặt học sinh chưa che mờ theo Luật 91/2025/QH15, Kiểm toán Toán học bảng số liệu (.docx & PDF: GRIM test, Delta % Trước–Sau, kiểm toán thống kê t-test/SMD), Đối chiếu chéo TLTK + Tra cứu DOI/Crossref/OpenAlex (--verify-refs-online), Chuyển đổi Phiếu chấm Sở .docx/.pdf sang biểu điểm tự động (--rubric-doc), Chấm hàng loạt Hội đồng (--folder) kèm Ma trận trùng lặp chéo N×N, xuất Biên bản Word + Dashboard 5-Sheet Excel + Bản Comment tại chỗ (*_CHU_THICH_COMMENT.docx) và Auto-Fix chọn lọc bảo toàn 100% MathType OLE (Equation.DSMT4).
-  Kích hoạt khi người dùng nói: "thẩm định sáng kiến kinh nghiệm", "thẩm định skkn", "chấm điểm skkn", "chấm sáng kiến kinh nghiệm", "rà soát skkn", "kiểm tra skkn", "sửa lỗi skkn", "kiểm tra dấu hiệu ai trong skkn", "quét ai skkn", "phát hiện ai viết skkn", "nâng cấp skkn lên loại a", "thẩm định biện pháp giáo viên dạy giỏi", "chấm báo cáo biện pháp gvdg", "phiếu chấm sáng kiến", "biên bản thẩm định sáng kiến", "chấm hàng loạt skkn", "tôi muốn thẩm định skkn", "xem giúp tôi sáng kiến này đạt chưa".
+  Kích hoạt khi người dùng nói: "thẩm định sáng kiến kinh nghiệm", "thẩm định skkn", "chấm điểm skkn", "chấm sáng kiến kinh nghiệm", "rà soát skkn", "kiểm tra skkn", "sửa lỗi skkn", "kiểm tra dấu hiệu ai trong skkn", "quét ai skkn", "phát hiện ai viết skkn", "nâng cấp skkn lên loại a", "thẩm định biện pháp giáo viên dạy giỏi", "chấm báo cáo biện pháp gvdg", "phiếu chấm sáng kiến", "biên bản thẩm định sáng kiến", "chấm hàng loạt skkn", "tôi muốn thẩm định skkn", "xem giúp tôi sáng kiến này đạt chưa", "cập nhật skill skkn", "cập nhật skkn", "cập nhật tính năng từ repo", "skill-skkn-viet-va-tham-dinh", "kiểm tra bản cập nhật skkn".
 ---
 
 # 🏛️ SKILL: Chuyên Gia Thẩm Định & Nâng Cấp Sáng Kiến Kinh Nghiệm (65 Tiêu Chí Vàng v4.0 – Chuẩn 2026)
@@ -17,6 +17,14 @@ Khi nhận được **BẤT KỲ YÊU CẦU NÀO** liên quan đến thẩm đ�
    `python "<DUONG_DAN_SKILL>/scripts/license_manager.py" --check`
 2. Nếu trả về exit code `0` (`HỢP LỆ`): **LẬP TỨC THỰC HIỆN YÊU CẦU NGAY**, không báo lỗi hay hỏi lại bản quyền.
 3. Nếu và chỉ nếu kiểm tra thất bại (chưa kích hoạt hoặc sai mã máy): **DỪNG NGAY** và chỉ hiển thị hướng dẫn chạy `LAY_MA_MAY.bat` → nhận Key → chạy `KICH_HOAT_BAN_QUYEN.bat`.
+
+### 🔄 BƯỚC 0B: TỰ ĐỘNG CẬP NHẬT BẰNG LỜI NÓI (VẪN BẮT BUỘC BẢN QUYỀN)
+Khi giáo viên nhắn yêu cầu cập nhật (ví dụ: *"Cập nhật cho tôi tính năng từ repo https://github.com/nguyenvanthien1812-ops/skill-skkn-viet-va-tham-dinh"*, *"Cập nhật skill SKKN"*, *"Kiểm tra bản cập nhật mới nhất"*):
+1. **Nếu máy ĐÃ có `license.key` hợp lệ:**
+   - Chạy `python "<DUONG_DAN_SKILL>/scripts/updater.py" --check-only` để đọc phiên bản hiện tại và danh sách thay đổi mới nhất trên GitHub.
+   - Chạy tiếp `python "<DUONG_DAN_SKILL>/scripts/updater.py" --yes` (hoặc `--force` nếu người dùng yêu cầu tải lại dù cùng phiên bản) để tự động tải ZIP từ `nguyenvanthien1812-ops/skill-skkn-viet-va-tham-dinh`, **giữ nguyên 100% `license.key`** và đồng bộ lại cả 2 skill vào Antigravity mà không treo bàn phím.
+2. **Nếu máy CHƯA có `license.key` (hoặc bị chặn bản quyền khi chạy `updater.py`):**
+   - Dừng ngay việc cập nhật tự động qua `updater.py`, thông báo rõ máy cần kích hoạt bản quyền RSA theo mã máy trước khi sử dụng. Nếu giáo viên cài lần đầu từ kho Public, chỉ hướng dẫn tải gói nguồn + chạy `CAI_DAT_TU_DONG.bat` + `LAY_MA_MAY.bat` gửi mã máy cho Tác giả nhận Key rồi chạy `KICH_HOAT_BAN_QUYEN.bat` — tuyệt đối không bỏ qua kiểm tra bản quyền.
 
 ---
 

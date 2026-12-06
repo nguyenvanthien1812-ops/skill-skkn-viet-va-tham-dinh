@@ -22,7 +22,7 @@ Kho mã nguồn **Public** gộp đồng bộ 2 bộ skill kèm tài liệu hư�
    - Nhấp đúp **`LAY_MA_MAY.bat`** -> gửi đoạn mã máy cho Tác giả để được cấp Key.
    - Nhận Key xong, nhấp đúp **`KICH_HOAT_BAN_QUYEN.bat`** -> dán Key và nhấn Enter.
 3. **Nạp đồng bộ vào Google Antigravity:** Nhấp đúp **`NAP_TAT_CA_VAO_ANTIGRAVITY.bat`**.
-4. **Cập nhật phiên bản mới về sau (1-Click):** Mỗi khi có bản nâng cấp trên GitHub, chỉ cần nhấp đúp **`CAP_NHAT_TU_DONG.bat`** -> hệ thống tự tải bản mới nhất, **giữ nguyên 100% `license.key`** và tự đồng bộ lại vào Antigravity!
+4. **Cập nhật phiên bản mới về sau (1-Click hoặc 1 câu chat):** Nhấp đúp **`CAP_NHAT_TU_DONG.bat`** hoặc nhắn trực tiếp trong Antigravity: *"Cập nhật cho tôi tính năng từ repo https://github.com/nguyenvanthien1812-ops/skill-skkn-viet-va-tham-dinh"* -> hệ thống tự tải bản mới nhất, **giữ nguyên 100% `license.key`** và tự đồng bộ lại vào Antigravity!
 
 ---
 

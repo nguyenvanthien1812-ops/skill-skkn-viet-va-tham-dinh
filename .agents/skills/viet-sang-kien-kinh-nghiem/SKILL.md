@@ -7,7 +7,7 @@ description: >-
   số liệu thực nghiệm khớp 100% sổ điểm thật hoặc sinh chuẩn toán học vượt qua kiểm định GRIM test, t-test (p < 0,05), SMD;
   xuất trọn bộ file Word (.docx) chuẩn Nghị định 30/2020/NĐ-CP với 100% công thức MathType OLE (Equation.DSMT4) qua Local Engine Offline, Mục lục tự động chấm lửng khớp số trang thực tế 2-Pass, kèm Đơn yêu cầu công nhận sáng kiến (Phụ lục 1 / Mẫu M1), Kế hoạch 10 minh chứng và Kịch bản bảo vệ Hội đồng;
   tự động kiểm định chéo đạt Loại A (95–100/100 điểm) qua Bộ 65 Tiêu chí Vàng v4.0.
-  Kích hoạt khi người dùng nói: "tôi muốn viết sáng kiến kinh nghiệm", "viết sáng kiến kinh nghiệm", "viết skkn", "làm sáng kiến kinh nghiệm", "soạn sáng kiến kinh nghiệm", "hướng dẫn viết skkn", "lập dàn ý skkn", "viết biện pháp giáo viên dạy giỏi", "viết báo cáo biện pháp gvdg", "viết biện pháp thi giáo viên giỏi", "viết giải pháp thi gvg", "viết đơn yêu cầu công nhận sáng kiến", "viết mẫu m1 m2 sáng kiến", "hoàn thiện skkn", "viết lại skkn cho tự nhiên", "sửa skkn giống người viết".
+  Kích hoạt khi người dùng nói: "tôi muốn viết sáng kiến kinh nghiệm", "viết sáng kiến kinh nghiệm", "viết skkn", "làm sáng kiến kinh nghiệm", "soạn sáng kiến kinh nghiệm", "hướng dẫn viết skkn", "lập dàn ý skkn", "viết biện pháp giáo viên dạy giỏi", "viết báo cáo biện pháp gvdg", "viết biện pháp thi giáo viên giỏi", "viết giải pháp thi gvg", "viết đơn yêu cầu công nhận sáng kiến", "viết mẫu m1 m2 sáng kiến", "hoàn thiện skkn", "viết lại skkn cho tự nhiên", "sửa skkn giống người viết", "cập nhật skill skkn", "cập nhật skkn", "cập nhật tính năng từ repo", "skill-skkn-viet-va-tham-dinh", "kiểm tra bản cập nhật skkn".
 ---
 
 # ✍️ SKILL: Chuyên Gia & Giáo Viên 20 Năm Kinh Nghiệm Viết Sáng Kiến Kinh Nghiệm Cấp Thành Phố – Cấp Tỉnh (Chuẩn Tự Nhiên 100% Như Người Thật Viết)
@@ -24,6 +24,14 @@ description: >-
 2. **Quy tắc Vàng số 1 về Công thức Khoa học (Toán, Vật lý, Hóa học, KHTN, Sinh học, Công nghệ):**
    - **100% công thức trong file Word (`.docx`) xuất ra BẮT BUỘC là đối tượng MathType OLE (`Equation.DSMT4`)** được biên dịch bằng **Local Engine 100% Offline** (`convert_docx_latex_to_mathtype`).
    - **Tuyệt đối không để sót** ký tự `$LaTeX$`, không xuất OMML thay thế bản chính, không gõ công thức dạng text chay (`x^2`, `H_2SO_4`, `->`), và phải đặt giãn dòng đoạn văn ở chế độ **`Multiple 1.3 – 1.35`** (tuyệt đối không khóa cứng `Exact 17pt` làm cụt đầu căn thức, phân số hoặc mất mũi tên vectơ).
+
+### 🔄 BƯỚC 0B: TỰ ĐỘNG CẬP NHẬT BẰNG LỜI NÓI (VẪN BẮT BUỘC BẢN QUYỀN)
+Khi giáo viên nhắn yêu cầu cập nhật (ví dụ: *"Cập nhật cho tôi tính năng từ repo https://github.com/nguyenvanthien1812-ops/skill-skkn-viet-va-tham-dinh"*, *"Cập nhật skill SKKN"*, *"Kiểm tra bản cập nhật mới nhất"*):
+1. **Nếu máy ĐÃ có `license.key` hợp lệ:**
+   - Chạy `python "<DUONG_DAN_SKILL>/scripts/updater.py" --check-only` để đọc phiên bản hiện tại và danh sách thay đổi mới nhất trên GitHub.
+   - Chạy tiếp `python "<DUONG_DAN_SKILL>/scripts/updater.py" --yes` (hoặc `--force` nếu người dùng yêu cầu tải lại dù cùng phiên bản) để tự động tải ZIP từ `nguyenvanthien1812-ops/skill-skkn-viet-va-tham-dinh`, **giữ nguyên 100% `license.key`** và đồng bộ lại cả 2 skill vào Antigravity mà không treo bàn phím.
+2. **Nếu máy CHƯA có `license.key` (hoặc bị chặn bản quyền khi chạy `updater.py`):**
+   - Dừng ngay việc cập nhật tự động qua `updater.py`, thông báo rõ máy cần kích hoạt bản quyền RSA theo mã máy trước khi sử dụng. Nếu giáo viên cài lần đầu từ kho Public, chỉ hướng dẫn tải gói nguồn + chạy `CAI_DAT_TU_DONG.bat` + `LAY_MA_MAY.bat` gửi mã máy cho Tác giả nhận Key rồi chạy `KICH_HOAT_BAN_QUYEN.bat` — tuyệt đối không bỏ qua kiểm tra bản quyền.
 
 ---
 

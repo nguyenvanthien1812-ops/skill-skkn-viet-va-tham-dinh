@@ -47,4 +47,6 @@ Bộ công cụ đóng vai **Chuyên gia viết Sáng kiến kinh nghiệm & Gi�
   1. Chạy `CAI_DAT_TU_DONG.bat` để cài đặt đầy đủ thư viện Python (`python-docx`, `openpyxl`, `cryptography`, `matplotlib`, `scipy`, `rapidocr-onnxruntime`...).
   2. Chạy `LAY_MA_MAY.bat` gửi mã máy cho Tác giả nhận Key -> chạy `KICH_HOAT_BAN_QUYEN.bat` dán Key kích hoạt vĩnh viễn theo máy.
   3. Chạy `NAP_TAT_CA_VAO_ANTIGRAVITY.bat` (hoặc `NAP_VAO_ANTIGRAVITY.bat`) để nạp đồng bộ cả 2 skill vào Google Antigravity.
-- **Cập nhật phiên bản mới (1-Click):** Sau này mỗi khi Tác giả nâng cấp chuẩn công văn hoặc thêm tính năng mới, Thầy/Cô chỉ cần nhấp đúp **`CAP_NHAT_TU_DONG.bat`** — hệ thống tự tải mã nguồn mới từ GitHub Public, **giữ nguyên 100% file `license.key`** và tự động đồng bộ lại vào Antigravity!
+- **Cập nhật phiên bản mới (1-Click hoặc 1 câu nói):**
+  - *Cách 1 (Ngoài Windows):* Nhấp đúp **`CAP_NHAT_TU_DONG.bat`**.
+  - *Cách 2 (Ngay trong Antigravity):* Nhắn trực tiếp: **`"Cập nhật cho tôi tính năng từ repo https://github.com/nguyenvanthien1812-ops/skill-skkn-viet-va-tham-dinh"`** — hệ thống tự kiểm tra bản mới, tải gói nâng cấp, **giữ nguyên 100% file `license.key`** và tự động đồng bộ lại cả 2 skill (máy chưa kích hoạt bản quyền sẽ bị chặn cho tới khi nhập Key hợp lệ).
