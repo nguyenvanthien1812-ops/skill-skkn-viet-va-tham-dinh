@@ -11,9 +11,25 @@ Công cụ tính toán và kiểm toán thống kê suy luận cho SKKN cấp T�
 from __future__ import annotations
 
 import math
+import os
 import re
+import sys
 from dataclasses import dataclass, field
 from typing import Optional
+
+
+def _require_license():
+    try:
+        _cur = os.path.dirname(os.path.abspath(__file__))
+        if _cur not in sys.path:
+            sys.path.insert(0, _cur)
+        import license_manager
+        return license_manager.require_valid_license()
+    except ImportError:
+        raise PermissionError("LOI BAN QUYEN: Khong tim thay license_manager.py.")
+
+
+_require_license()
 
 try:
     from scipy import stats as scipy_stats

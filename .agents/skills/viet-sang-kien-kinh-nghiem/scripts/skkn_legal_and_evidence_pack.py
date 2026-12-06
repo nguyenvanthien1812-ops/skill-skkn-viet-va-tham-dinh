@@ -41,6 +41,17 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 
+
+def _require_license():
+    try:
+        import license_manager
+        return license_manager.require_valid_license()
+    except ImportError:
+        raise PermissionError("LOI BAN QUYEN: Khong tim thay license_manager.py.")
+
+
+_require_license()
+
 from skkn_natural_humanizer import humanize_text
 
 

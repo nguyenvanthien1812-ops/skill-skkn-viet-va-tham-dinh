@@ -1,6 +1,6 @@
 # Bộ Skill Viết & Thẩm Định Sáng Kiến Kinh Nghiệm (Chuẩn 2026 – Đa Sở Địa Phương)
 
-Kho mã nguồn riêng tư (Private) gộp đồng bộ 2 bộ skill kèm tài liệu hướng dẫn và trọn bộ câu lệnh sử dụng dành cho giáo viên:
+Kho mã nguồn **Public** gộp đồng bộ 2 bộ skill kèm tài liệu hướng dẫn, hệ thống tự động cập nhật **1-Click (`CAP_NHAT_TU_DONG.bat`)** và khóa **bản quyền RSA chặt chẽ theo mã máy**:
 
 1. **`.agents/skills/viet-sang-kien-kinh-nghiem/`** — Chuyên gia viết Sáng kiến kinh nghiệm (SKKN) & Báo cáo Biện pháp Giáo viên dạy giỏi đạt Loại A / Xuất sắc:
    - Văn phong tự nhiên 100% như giáo viên đứng lớp thật viết (`0% mùi AI`, cài đủ 4 mỏ neo thực chứng SGK/đạo cụ/lỗi sai/vết xước thử nghiệm).
@@ -13,7 +13,20 @@ Kho mã nguồn riêng tư (Private) gộp đồng bộ 2 bộ skill kèm tài l
 
 ---
 
-## Tài liệu hướng dẫn & Khởi chạy nhanh
+## Cài Đặt, Kích Hoạt Bản Quyền & Cập Nhật Tự Động (1-Click cho Giáo Viên)
+
+> **Lưu ý:** Kho mã nguồn công khai để Thầy/Cô tải về và cập nhật dễ dàng, nhưng **mọi tính năng chạy code đều yêu cầu `license.key` hợp lệ theo mã máy** (khóa RSA-2048).
+
+1. **Tải về & Cài đặt thư viện:** Giải nén gói ZIP (hoặc `git clone https://github.com/nguyenvanthien1812-ops/skill-skkn-viet-va-tham-dinh.git`) -> Nhấp đúp **`CAI_DAT_TU_DONG.bat`**.
+2. **Lấy Mã Máy & Kích hoạt Bản quyền:**
+   - Nhấp đúp **`LAY_MA_MAY.bat`** -> gửi đoạn mã máy cho Tác giả để được cấp Key.
+   - Nhận Key xong, nhấp đúp **`KICH_HOAT_BAN_QUYEN.bat`** -> dán Key và nhấn Enter.
+3. **Nạp đồng bộ vào Google Antigravity:** Nhấp đúp **`NAP_TAT_CA_VAO_ANTIGRAVITY.bat`**.
+4. **Cập nhật phiên bản mới về sau (1-Click):** Mỗi khi có bản nâng cấp trên GitHub, chỉ cần nhấp đúp **`CAP_NHAT_TU_DONG.bat`** -> hệ thống tự tải bản mới nhất, **giữ nguyên 100% `license.key`** và tự đồng bộ lại vào Antigravity!
+
+---
+
+## Tài Liệu Hướng Dẫn & Công Cụ Chạy Nhanh
 
 - **File Word hướng dẫn đầy đủ cho giáo viên:** [`HUONG_DAN_SU_DUNG_SKILL_VIET_VA_THAM_DINH_SKKN_2026.docx`](./HUONG_DAN_SU_DUNG_SKILL_VIET_VA_THAM_DINH_SKKN_2026.docx)
 - **Tài liệu chi tiết từng skill:** [`README_VIET_SKKN.md`](./README_VIET_SKKN.md) | [`README_THAM_DINH_SKKN.md`](./README_THAM_DINH_SKKN.md)
@@ -21,7 +34,7 @@ Kho mã nguồn riêng tư (Private) gộp đồng bộ 2 bộ skill kèm tài l
 
 ---
 
-## Tổng hợp câu lệnh cho giáo viên trong Antigravity
+## Tổng Hợp Câu Lệnh Thực Chiến Trong Antigravity
 
 ### A. Lệnh Viết SKKN
 - **Mở đầu siêu ngắn:** `"Tôi muốn viết sáng kiến kinh nghiệm"`

@@ -48,3 +48,11 @@ Bộ công cụ kết hợp **Động cơ Pháp y Tài liệu, OCR Thị giác �
 | **F** | Kiểm toán Toán học Bảng (`.docx` & `.pdf`), GRIM test, Delta % Trước–Sau, Đối chứng, Kiểm toán $t$-test/$SMD$ & Link sống | 9 (`F01–F09`) |
 | **G** | Pháp y 7 nhóm Ký hiệu AI, Mã nền XML, Mỏ neo phân nhánh, Đối chiếu TLTK (offline & Crossref/OpenAlex), Trùng chéo Hội đồng & Khớp khối lớp | 15 (`G01–G15`) |
 | **H** | Khả năng Nhân rộng, Kiến nghị đúng tuyến Chính quyền 2 cấp & Câu hỏi Vấn đáp Hội đồng | 6 (`H01–H06`) |
+
+---
+
+## 🔐 Bản Quyền Theo Mã Máy & Tự Động Cập Nhật Qua GitHub Public
+
+- **Kho cập nhật chính thức (Public):** https://github.com/nguyenvanthien1812-ops/skill-skkn-viet-va-tham-dinh
+- **Kích hoạt lần đầu (3 bước):** Chạy `CAI_DAT_TU_DONG.bat` -> chạy `LAY_MA_MAY.bat` lấy mã máy gửi Tác giả -> chạy `KICH_HOAT_BAN_QUYEN.bat` dán Key -> chạy `NAP_TAT_CA_VAO_ANTIGRAVITY.bat`.
+- **Cập nhật 1-Click về sau:** Chỉ cần nhấp đúp **`CAP_NHAT_TU_DONG.bat`** (tải bản nâng cấp từ GitHub Public, giữ nguyên `license.key` và tự đồng bộ vào Antigravity).

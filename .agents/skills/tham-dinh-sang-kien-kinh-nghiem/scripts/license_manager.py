@@ -68,8 +68,8 @@ HAS_CRYPTO, CRYPTO_ERROR = _import_cryptography()
 # ─── CẤU HÌNH ────────────────────────────────────────────────────────────────
 SKILL_DIR    = Path(__file__).resolve().parent.parent
 SKILL_NAME   = "tham-dinh-sang-kien-kinh-nghiem"
-ALLOWED_SKILLS = {SKILL_NAME, "ALL", "tao-de-toan-tuong-tu"}
-ENFORCE_COMMERCIAL_LICENSE = os.environ.get("SKKN_REQUIRE_LICENSE", "0") == "1"
+ALLOWED_SKILLS = {SKILL_NAME, "viet-sang-kien-kinh-nghiem", "ALL", "tao-de-toan-tuong-tu"}
+ENFORCE_COMMERCIAL_LICENSE = True
 ACTIVATION_TITLE = "KÍCH HOẠT BẢN QUYỀN THẨM ĐỊNH SKKN"
 
 FEATURE_CATALOG = {
@@ -236,7 +236,11 @@ fjegRJweRxtBVRmC/zxxL+xz6/Hgazwivog1pRE6tr4gE0xyqjGFgyOca+dW+33H
 EQIDAQAB
 -----END PUBLIC KEY-----"""
 
-REVOCATION_URL = "https://raw.githubusercontent.com/nguyenvanthien1812-ops/skill-tao-de-tuong-tu/main/revoked.json"
+REVOCATION_URLS = (
+    "https://raw.githubusercontent.com/nguyenvanthien1812-ops/skill-tao-de-tuong-tu/main/revoked.json",
+    "https://raw.githubusercontent.com/nguyenvanthien1812-ops/skill-skkn-viet-va-tham-dinh/main/revoked.json",
+)
+REVOCATION_URL = REVOCATION_URLS[0]
 
 
 # ─── ĐỊNH DANH PHẦN CỨNG ỔN ĐỊNH & TƯƠNG THÍCH NGƯỢC ──────────────────────────
@@ -392,22 +396,33 @@ HARDCODED_REVOKED_IDS = {
 }
 
 
+_REVOCATION_MEM_CACHE: dict[str, bool] = {}
+_VERIFIED_LICENSE_MEM: dict | None = None
+
+
 def check_revocation(license_id: str) -> bool:
-    """Kiểm tra online xem license có bị thu hồi không. Bỏ qua nếu offline hoặc mạng chậm."""
+    """Kiểm tra online xem license có bị thu hồi không (kiểm tra trên cả kho tạo đề & kho SKKN). Bỏ qua nếu offline."""
     if not license_id:
         return False
     if license_id in HARDCODED_REVOKED_IDS:
         return True
-    try:
-        import urllib.request
-        import time
-        url = REVOCATION_URL + f"?t={int(time.time())}"
-        req = urllib.request.Request(url, headers={"User-Agent": "license-checker/3.0"})
-        with urllib.request.urlopen(req, timeout=2.0) as resp:
-            revoked_list = json.loads(resp.read().decode("utf-8"))
-        return license_id in revoked_list
-    except Exception:
-        return False
+    if license_id in _REVOCATION_MEM_CACHE:
+        return _REVOCATION_MEM_CACHE[license_id]
+    import urllib.request
+    import time
+    for base_u in REVOCATION_URLS:
+        try:
+            url = base_u + f"?t={int(time.time())}"
+            req = urllib.request.Request(url, headers={"User-Agent": "license-checker/3.1"})
+            with urllib.request.urlopen(req, timeout=2.0) as resp:
+                revoked_list = json.loads(resp.read().decode("utf-8"))
+            if isinstance(revoked_list, list) and license_id in revoked_list:
+                _REVOCATION_MEM_CACHE[license_id] = True
+                return True
+        except Exception:
+            continue
+    _REVOCATION_MEM_CACHE[license_id] = False
+    return False
 
 
 def verify_license_key(license_key: str) -> tuple[bool, dict, str]:
@@ -669,20 +684,25 @@ def require_valid_license(required_feature: str | list[str] | None = None) -> di
     """
     Hàm gọi từ các script khác để bắt buộc có license hợp lệ (và đúng tiện ích đã mua).
     """
-    is_valid, payload, error = check_current_license()
-    if not is_valid:
-        print("=" * 65)
-        print("  ⛔  CẦN KÍCH HOẠT LICENSE ĐỂ SỬ DỤNG SKILL NÀY")
-        print("=" * 65)
-        print(f"\n  {error}")
-        print()
-        print("  📋 Để được cấp license, liên hệ tác giả:")
-        print("     1. Chạy lệnh để lấy Machine ID của máy bạn:")
-        print("        python scripts/license_manager.py --machine-id")
-        print("     2. Gửi Machine ID cho tác giả để nhận license key.")
-        print("     3. Kích hoạt: python scripts/license_manager.py --activate <KEY>")
-        print("=" * 65)
-        sys.exit(1)
+    global _VERIFIED_LICENSE_MEM
+    if _VERIFIED_LICENSE_MEM is not None:
+        payload = _VERIFIED_LICENSE_MEM
+    else:
+        is_valid, payload, error = check_current_license()
+        if not is_valid:
+            print("=" * 65)
+            print("  ⛔  CẦN KÍCH HOẠT LICENSE ĐỂ SỬ DỤNG SKILL NÀY")
+            print("=" * 65)
+            print(f"\n  {error}")
+            print()
+            print("  📋 Để được cấp license, liên hệ tác giả:")
+            print("     1. Chạy lệnh để lấy Machine ID của máy bạn:")
+            print("        python scripts/license_manager.py --machine-id")
+            print("     2. Gửi Machine ID cho tác giả để nhận license key.")
+            print("     3. Kích hoạt: python scripts/license_manager.py --activate <KEY>")
+            print("=" * 65)
+            sys.exit(1)
+        _VERIFIED_LICENSE_MEM = payload
 
     if required_feature and not has_feature_permission(payload, required_feature):
         req_codes = [required_feature] if isinstance(required_feature, str) else list(required_feature)

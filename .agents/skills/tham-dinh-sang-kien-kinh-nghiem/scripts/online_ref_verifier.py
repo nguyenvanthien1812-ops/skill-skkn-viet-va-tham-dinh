@@ -9,11 +9,27 @@ Tự động bỏ qua các văn bản pháp quy & SGK Việt Nam (đã kiểm tr
 from __future__ import annotations
 
 import json
+import os
 import re
+import sys
 import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
+
+
+def _require_license():
+    try:
+        _cur = os.path.dirname(os.path.abspath(__file__))
+        if _cur not in sys.path:
+            sys.path.insert(0, _cur)
+        import license_manager
+        return license_manager.require_valid_license()
+    except ImportError:
+        raise PermissionError("LOI BAN QUYEN: Khong tim thay license_manager.py.")
+
+
+_require_license()
 
 from .skkn_extractor import SKKNData
 

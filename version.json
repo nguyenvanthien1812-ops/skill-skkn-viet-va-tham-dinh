@@ -1,0 +1,17 @@
+{
+  "name": "skill-skkn-viet-va-tham-dinh",
+  "version": "4.1.0",
+  "release_date": "2026-12-06",
+  "description": "Bộ đôi Skill Viết Sáng kiến kinh nghiệm đạt Loại A & Thẩm định SKKN 65 Tiêu chí Vàng v4.0 (Chuẩn pháp lý 2026, đa Sở địa phương --guide-doc, khanh_hoa_2026, MathType OLE, Auto-Updater).",
+  "author": "Nguyễn Văn Thiện",
+  "github_user": "nguyenvanthien1812-ops",
+  "github_repo": "skill-skkn-viet-va-tham-dinh",
+  "changelog": {
+    "4.1.0": [
+      "Bật khóa bản quyền RSA chặt chẽ theo mã máy trên toàn bộ script của cả 2 skill Viết & Thẩm định SKKN (kiểm tra thu hồi từ cả kho tạo đề & kho SKKN).",
+      "Bổ sung hệ thống Tự động Cập nhật 1-Click từ GitHub Public (CAP_NHAT_TU_DONG.bat + scripts/updater.py + version.json) bảo toàn 100% license.key và tự đồng bộ vào Antigravity.",
+      "Tích hợp trọn vẹn --guide-doc / khanh_hoa_2026 (Bìa chính 5 mục + Bìa phụ + Mẫu 04 đầu quyển + Đề cương 7 dòng + Bộ Mẫu 05-06-07 + giãn dòng đơn 6pt), Nghị định 268/2025/NĐ-CP và kiểm tra lệch khối lớp G15.",
+      "Đính kèm Cẩm nang hướng dẫn sử dụng chi tiết bản Word 2026 (HUONG_DAN_SU_DUNG_SKILL_VIET_VA_THAM_DINH_SKKN_2026.docx)."
+    ]
+  }
+}

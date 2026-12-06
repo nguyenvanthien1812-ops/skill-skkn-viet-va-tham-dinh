@@ -32,6 +32,20 @@ W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 O_NS = "urn:schemas-microsoft-com:office:office"
 
 
+def _require_license():
+    try:
+        _cur = os.path.dirname(os.path.abspath(__file__))
+        if _cur not in sys.path:
+            sys.path.insert(0, _cur)
+        import license_manager
+        return license_manager.require_valid_license()
+    except ImportError:
+        raise PermissionError("LOI BAN QUYEN: Khong tim thay license_manager.py.")
+
+
+_require_license()
+
+
 # ── 1. TỪ ĐIỂN CHUYỂN HÓA VĂN AI -> VĂN GIÁO VIÊN 20 NĂM KINH NGHIỆM ─────────
 
 PHRASE_REPLACEMENTS: list[tuple[str, str]] = [

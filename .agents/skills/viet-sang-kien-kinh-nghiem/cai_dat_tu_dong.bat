@@ -1,10 +1,10 @@
 @echo off
 chcp 65001 >nul
-title Cai Dat Tu Dong 1-Click - Skill Tham Dinh SKKN
+title Cai Dat Tu Dong 1-Click - Skill Viet SKKN (2026)
 
 echo.
 echo ====================================================================
-echo    HỆ THỐNG CÀI ĐẶT TỰ ĐỘNG 1-CLICK - SKILL THẨM ĐỊNH SKKN (2026)
+echo    HỆ THỐNG CÀI ĐẶT TỰ ĐỘNG 1-CLICK - SKILL VIẾT SKKN (2026)
 echo ====================================================================
 echo.
 
@@ -18,15 +18,15 @@ if "%PYTHON_EXE%"=="" (
 )
 
 echo [OK] Python da san sang!
-echo [*] Dang cai dat cac thu vien can thiet (python-docx, openpyxl, lxml, cryptography, pypdf, pdfplumber, pymupdf, scipy, rapidocr-onnxruntime, opencv-python-headless)...
+echo [*] Dang cai dat cac thu vien can thiet (python-docx, openpyxl, lxml, cryptography, matplotlib, numpy, scipy, olefile, latex2mathml, qrcode, requests, pypdf, pdfplumber, pymupdf, rapidocr-onnxruntime, opencv-python-headless)...
 %PYTHON_EXE% -m pip install --upgrade pip --quiet
-%PYTHON_EXE% -m pip install python-docx openpyxl lxml cryptography pypdf pdfplumber pymupdf scipy rapidocr-onnxruntime opencv-python-headless pillow --quiet
+%PYTHON_EXE% -m pip install python-docx openpyxl lxml cryptography matplotlib numpy scipy olefile latex2mathml qrcode requests pypdf pdfplumber pymupdf rapidocr-onnxruntime opencv-python-headless pillow --quiet
 
 echo.
 echo [*] Kiem tra ban quyen...
 %PYTHON_EXE% "%~dp0scripts\license_manager.py" --silent-check >nul 2>nul
 if errorlevel 1 (
-    echo [!] Vui long chay LAY_MA_MAY.bat va KICH_HOAT_BAN_QUYEN.bat de kich hoat!
+    echo [!] Vui long chay LAY_MA_MAY.bat gui Tac gia, sau do chay KICH_HOAT_BAN_QUYEN.bat de kich hoat!
     pause
     exit /b 1
 ) else (
@@ -35,8 +35,8 @@ if errorlevel 1 (
 
 echo.
 echo ====================================================================
-echo   🎉 CÀI ĐẶT MÔI TRƯỜNG THÀNH CÔNG!
-echo   Nhấp đúp "NAP_VAO_ANTIGRAVITY.bat" hoặc "THAM_DINH_SKKN.bat" để dùng.
+echo   [HOÀN TẤT] CÀI ĐẶT MÔI TRƯỜNG THÀNH CÔNG!
+echo   Nhấp đúp "NAP_VAO_ANTIGRAVITY.bat" hoặc "VIET_SKKN.bat" để dùng.
 echo ====================================================================
 echo.
 pause

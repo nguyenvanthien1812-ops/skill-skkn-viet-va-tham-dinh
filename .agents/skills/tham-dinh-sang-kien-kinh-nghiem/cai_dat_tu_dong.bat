@@ -18,9 +18,9 @@ if "%PYTHON_EXE%"=="" (
 )
 
 echo [OK] Python da san sang!
-echo [*] Dang cai dat cac thu vien can thiet (python-docx, openpyxl, lxml, cryptography, pypdf, pdfplumber, pymupdf, scipy, rapidocr-onnxruntime, opencv-python-headless)...
+echo [*] Dang cai dat cac thu vien can thiet (python-docx, openpyxl, lxml, cryptography, pypdf, pdfplumber, pymupdf, scipy, requests, rapidocr-onnxruntime, opencv-python-headless)...
 %PYTHON_EXE% -m pip install --upgrade pip --quiet
-%PYTHON_EXE% -m pip install python-docx openpyxl lxml cryptography pypdf pdfplumber pymupdf scipy rapidocr-onnxruntime opencv-python-headless pillow --quiet
+%PYTHON_EXE% -m pip install python-docx openpyxl lxml cryptography pypdf pdfplumber pymupdf scipy requests rapidocr-onnxruntime opencv-python-headless pillow --quiet
 
 echo.
 echo [*] Kiem tra ban quyen...

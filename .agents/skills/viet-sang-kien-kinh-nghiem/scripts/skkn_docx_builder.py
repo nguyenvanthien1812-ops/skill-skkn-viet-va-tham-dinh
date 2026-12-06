@@ -41,6 +41,22 @@ try:
 except Exception:
     pass
 
+
+def _require_license():
+    try:
+        _cur = os.path.dirname(os.path.abspath(__file__))
+        if _cur not in sys.path:
+            sys.path.insert(0, _cur)
+        import license_manager
+        return license_manager.require_valid_license()
+    except ImportError:
+        raise PermissionError("LOI BAN QUYEN: Khong tim thay license_manager.py.")
+
+
+_require_license()
+except Exception:
+    pass
+
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)

@@ -37,3 +37,14 @@ Bộ công cụ đóng vai **Chuyên gia viết Sáng kiến kinh nghiệm & Gi�
     > *"Viết cho tôi SKKN môn [Môn/Lớp – Bộ SGK], đề tài [...], thực nghiệm lớp [8A1 – 40 HS], đối chứng [8A2 – 40 HS] tại [Trường ..., Xã/Phường ..., Tỉnh ...], tác giả [...]. Làm đúng 100% theo quy định trong 2 file hướng dẫn này: `\"D:\...\Cong_van.pdf\"` và `\"D:\...\Phieu_cham.docx\"`."*
   - *Viết nhanh theo chuẩn Khánh Hòa / Vạn Ninh 2026 (`khanh_hoa_2026`):*
     > *"Viết cho tôi SKKN theo chuẩn `khanh_hoa_2026` môn [Toán/Ngữ văn...], đề tài [...], lớp thực nghiệm [...], đối chứng [...], tác giả [...], chức danh [...], Trường [...]."*
+
+---
+
+## 🔐 Bản Quyền Theo Mã Máy & Tự Động Cập Nhật Qua GitHub Public
+
+- **Kho cập nhật chính thức (Public):** https://github.com/nguyenvanthien1812-ops/skill-skkn-viet-va-tham-dinh
+- **Kích hoạt lần đầu (3 bước 1-Click):**
+  1. Chạy `CAI_DAT_TU_DONG.bat` để cài đặt đầy đủ thư viện Python (`python-docx`, `openpyxl`, `cryptography`, `matplotlib`, `scipy`, `rapidocr-onnxruntime`...).
+  2. Chạy `LAY_MA_MAY.bat` gửi mã máy cho Tác giả nhận Key -> chạy `KICH_HOAT_BAN_QUYEN.bat` dán Key kích hoạt vĩnh viễn theo máy.
+  3. Chạy `NAP_TAT_CA_VAO_ANTIGRAVITY.bat` (hoặc `NAP_VAO_ANTIGRAVITY.bat`) để nạp đồng bộ cả 2 skill vào Google Antigravity.
+- **Cập nhật phiên bản mới (1-Click):** Sau này mỗi khi Tác giả nâng cấp chuẩn công văn hoặc thêm tính năng mới, Thầy/Cô chỉ cần nhấp đúp **`CAP_NHAT_TU_DONG.bat`** — hệ thống tự tải mã nguồn mới từ GitHub Public, **giữ nguyên 100% file `license.key`** và tự động đồng bộ lại vào Antigravity!

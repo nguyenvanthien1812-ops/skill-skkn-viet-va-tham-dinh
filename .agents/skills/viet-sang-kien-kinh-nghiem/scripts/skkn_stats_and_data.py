@@ -33,6 +33,20 @@ except Exception:
     pass
 
 
+def _require_license():
+    try:
+        _cur = os.path.dirname(os.path.abspath(__file__))
+        if _cur not in sys.path:
+            sys.path.insert(0, _cur)
+        import license_manager
+        return license_manager.require_valid_license()
+    except ImportError:
+        raise PermissionError("LOI BAN QUYEN: Khong tim thay license_manager.py.")
+
+
+_require_license()
+
+
 LAST_NAMES = ["Nguyễn", "Trần", "Lê", "Phạm", "Hoàng", "Huỳnh", "Phan", "Vũ", "Võ", "Đặng", "Bùi", "Đỗ", "Hồ", "Ngô", "Dương", "Lý"]
 MID_INITIALS = ["V.", "T.", "H.", "M.", "Q.", "Đ.", "N.", "K.", "B.", "G.", "P.", "X."]
 FIRST_INITIALS = ["A.", "B.", "C.", "D.", "Đ.", "G.", "H.", "K.", "L.", "M.", "N.", "P.", "Q.", "S.", "T.", "U.", "V.", "Y."]
