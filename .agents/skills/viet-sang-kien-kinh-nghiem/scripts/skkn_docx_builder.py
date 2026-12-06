@@ -54,8 +54,6 @@ def _require_license():
 
 
 _require_license()
-except Exception:
-    pass
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 if SCRIPT_DIR not in sys.path:
