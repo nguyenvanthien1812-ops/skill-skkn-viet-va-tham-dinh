@@ -26,9 +26,17 @@ if not exist "%SCRIPTS%\skkn_natural_humanizer.py" (
     exit /b 1
 )
 
-python --version >nul 2>&1
-if errorlevel 1 (
-    echo [LỖI] Không tìm thấy Python trên máy tính. Vui lòng chạy cai_dat_tu_dong.bat trước.
+set "PYTHON_EXE="
+py -c "import sys" >nul 2>nul && set "PYTHON_EXE=py"
+if "%PYTHON_EXE%"=="" python -c "import sys" >nul 2>nul && set "PYTHON_EXE=python"
+if "%PYTHON_EXE%"=="" (
+    for /d %%D in ("%LOCALAPPDATA%\Programs\Python\Python3*") do if exist "%%D\python.exe" set "PYTHON_EXE=%%D\python.exe"
+)
+if "%PYTHON_EXE%"=="" (
+    for /d %%D in ("C:\Program Files\Python3*") do if exist "%%D\python.exe" set "PYTHON_EXE=%%D\python.exe"
+)
+if "%PYTHON_EXE%"=="" (
+    echo [LỖI] Không tìm thấy Python trên máy tính. Vui lòng chạy CAI_DAT_TU_DONG.bat trước.
     pause
     exit /b 1
 )
@@ -52,9 +60,9 @@ if "%TASK_TYPE%"=="0" (
     set /p "SPEC_IN=  Kéo thả file JSON đặc tả SKKN (hoặc nhấn Enter để xuất Bộ SKKN Mẫu Loại A hoàn chỉnh): "
     set "SPEC_IN=%SPEC_IN:"=%"
     if not "%SPEC_IN%"=="" (
-        python "%SCRIPTS%\skkn_master_pipeline.py" --spec "%SPEC_IN%" --out-dir "%OUT_MASTER%"
+        "%PYTHON_EXE%" "%SCRIPTS%\skkn_master_pipeline.py" --spec "%SPEC_IN%" --out-dir "%OUT_MASTER%"
     ) else (
-        python "%SCRIPTS%\skkn_master_pipeline.py" --out-dir "%OUT_MASTER%"
+        "%PYTHON_EXE%" "%SCRIPTS%\skkn_master_pipeline.py" --out-dir "%OUT_MASTER%"
     )
     echo.
     echo [HOÀN TẤT] Đã xuất trọn bộ Hồ sơ SKKN Loại A tại: %OUT_MASTER%
@@ -83,7 +91,7 @@ if "%TASK_TYPE%"=="1" (
         pause
         exit /b 1
     )
-    python "%SCRIPTS%\skkn_natural_humanizer.py" --docx "%DOC_IN%"
+    "%PYTHON_EXE%" "%SCRIPTS%\skkn_natural_humanizer.py" --docx "%DOC_IN%"
     echo.
     echo [HOÀN TẤT] File đã được làm sạch văn phong AI và bảo toàn 100%% công thức MathType OLE!
     pause
@@ -101,7 +109,7 @@ if "%TASK_TYPE%"=="2" (
     set /p "N_CTRL=  4. Sĩ số lớp Đối chứng [Enter = 42]: "
     if "%N_CTRL%"=="" set "N_CTRL=42"
     set "OUT_XLSX=%USERPROFILE%\Desktop\HO_SO_SKKN_2026\So_Diem_Thuc_Nghiem_Minh_Chung.xlsx"
-    python "%SCRIPTS%\skkn_stats_and_data.py" --class-exp "%C_EXP%" --n-exp %N_EXP% --class-ctrl "%C_CTRL%" --n-ctrl %N_CTRL% --out-excel "%OUT_XLSX%"
+    "%PYTHON_EXE%" "%SCRIPTS%\skkn_stats_and_data.py" --class-exp "%C_EXP%" --n-exp %N_EXP% --class-ctrl "%C_CTRL%" --n-ctrl %N_CTRL% --out-excel "%OUT_XLSX%"
     echo.
     echo [HOÀN TẤT] Đã xuất Sổ điểm Excel thực nghiệm sống tại: %OUT_XLSX%
     explorer "%USERPROFILE%\Desktop\HO_SO_SKKN_2026"
@@ -115,9 +123,9 @@ if "%TASK_TYPE%"=="3" (
     set "DOC_SKKN=%DOC_SKKN:"=%"
     set "OUT_PACK=%USERPROFILE%\Desktop\HO_SO_PHAP_LY_SKKN_2026"
     if not "%DOC_SKKN%"=="" (
-        python "%SCRIPTS%\skkn_legal_and_evidence_pack.py" --from-docx "%DOC_SKKN%" --out-dir "%OUT_PACK%"
+        "%PYTHON_EXE%" "%SCRIPTS%\skkn_legal_and_evidence_pack.py" --from-docx "%DOC_SKKN%" --out-dir "%OUT_PACK%"
     ) else (
-        python "%SCRIPTS%\skkn_legal_and_evidence_pack.py" --out-dir "%OUT_PACK%"
+        "%PYTHON_EXE%" "%SCRIPTS%\skkn_legal_and_evidence_pack.py" --out-dir "%OUT_PACK%"
     )
     echo.
     echo [HOÀN TẤT] Đã xuất trọn bộ 5 ấn phẩm pháp lý + Kịch bản bảo vệ + Mã QR tại: %OUT_PACK%
@@ -135,14 +143,14 @@ if "%TASK_TYPE%"=="4" (
         pause
         exit /b 1
     )
-    python "%SCRIPTS%\skkn_photo_privacy_guard.py" --image "%IMG_IN%"
+    "%PYTHON_EXE%" "%SCRIPTS%\skkn_photo_privacy_guard.py" --image "%IMG_IN%"
     pause
     exit /b 0
 )
 
 if "%TASK_TYPE%"=="5" (
     set "FIG_OUT=%USERPROFILE%\Desktop\HINH_VE_SKKN_TU_NHIEN_300DPI"
-    python "%SCRIPTS%\skkn_natural_figures.py" --demo-dir "%FIG_OUT%"
+    "%PYTHON_EXE%" "%SCRIPTS%\skkn_natural_figures.py" --demo-dir "%FIG_OUT%"
     echo.
     echo [HOÀN TẤT] Đã xuất 7 hình vẽ ^& biểu đồ 300 DPI chuẩn phong cách giáo viên tại: %FIG_OUT%
     explorer "%FIG_OUT%"

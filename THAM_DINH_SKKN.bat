@@ -24,17 +24,25 @@ if not exist "%SCRIPT%" (
     exit /b 1
 )
 
-python --version >nul 2>&1
-if errorlevel 1 (
-    echo [LỖI] Không tìm thấy Python trên máy tính. Vui lòng chạy cai_dat_tu_dong.bat trước.
+set "PYTHON_EXE="
+py -c "import sys" >nul 2>nul && set "PYTHON_EXE=py"
+if "%PYTHON_EXE%"=="" python -c "import sys" >nul 2>nul && set "PYTHON_EXE=python"
+if "%PYTHON_EXE%"=="" (
+    for /d %%D in ("%LOCALAPPDATA%\Programs\Python\Python3*") do if exist "%%D\python.exe" set "PYTHON_EXE=%%D\python.exe"
+)
+if "%PYTHON_EXE%"=="" (
+    for /d %%D in ("C:\Program Files\Python3*") do if exist "%%D\python.exe" set "PYTHON_EXE=%%D\python.exe"
+)
+if "%PYTHON_EXE%"=="" (
+    echo [LỖI] Không tìm thấy Python trên máy tính. Vui lòng chạy CAI_DAT_TU_DONG.bat trước.
     pause
     exit /b 1
 )
 
-python -c "import docx, openpyxl, lxml, cryptography" >nul 2>&1
+"%PYTHON_EXE%" -c "import docx, openpyxl, lxml, cryptography" >nul 2>&1
 if errorlevel 1 (
     echo [THÔNG BÁO] Đang cài đặt các thư viện cần thiết...
-    python -m pip install python-docx openpyxl lxml cryptography pypdf pdfplumber pymupdf scipy rapidocr-onnxruntime opencv-python-headless pillow --quiet
+    "%PYTHON_EXE%" -m pip install python-docx openpyxl lxml cryptography pypdf pdfplumber pymupdf scipy rapidocr-onnxruntime opencv-python-headless pillow --quiet
 )
 
 echo Chọn tác vụ Thầy/Cô muốn thực hiện:
@@ -67,13 +75,13 @@ if "%TASK_TYPE%"=="4" (
         pause
         exit /b 1
     )
-    python "%SCRIPT%" --convert-rubric "%RUB_DOC%"
+    "%PYTHON_EXE%" "%SCRIPT%" --convert-rubric "%RUB_DOC%"
     pause
     exit /b 0
 )
 
 if "%TASK_TYPE%"=="3" (
-    python "%SCRIPT%" --calc-stats interactive
+    "%PYTHON_EXE%" "%SCRIPT%" --calc-stats interactive
     pause
     exit /b 0
 )
@@ -148,9 +156,9 @@ echo ═════════════════════════
 echo.
 
 if "%TASK_TYPE%"=="2" (
-    python "%SCRIPT%" --folder "%TARGET_PATH%" --profile %PROFILE% %BLIND_FLAG% %RUB_ARG% --output "%OUT_DIR%"
+    "%PYTHON_EXE%" "%SCRIPT%" --folder "%TARGET_PATH%" --profile %PROFILE% %BLIND_FLAG% %RUB_ARG% --output "%OUT_DIR%"
 ) else (
-    python "%SCRIPT%" --file "%TARGET_PATH%" --profile %PROFILE% %BLIND_FLAG% %RUB_ARG% --output "%OUT_DIR%"
+    "%PYTHON_EXE%" "%SCRIPT%" --file "%TARGET_PATH%" --profile %PROFILE% %BLIND_FLAG% %RUB_ARG% --output "%OUT_DIR%"
 )
 
 echo.

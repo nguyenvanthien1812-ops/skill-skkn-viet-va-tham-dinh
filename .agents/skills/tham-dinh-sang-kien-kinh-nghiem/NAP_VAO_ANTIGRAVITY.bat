@@ -4,12 +4,27 @@ title NAP SKILL THAM DINH SANG KIEN KINH NGHIEM VAO ANTIGRAVITY
 
 echo.
 echo ====================================================================
-echo   TỰ ĐỘNG NẠP SKILL THẨM ĐỊNH SKKN (65 TIÊU CHÍ V3.0) VÀO ANTIGRAVITY
+echo   TỰ ĐỘNG NẠP SKILL THẨM ĐỊNH SKKN (65 TIÊU CHÍ V4.0 - 2026) VÀO ANTIGRAVITY
 echo ====================================================================
 echo.
 
+set "PYTHON_EXE="
+py -c "import sys" >nul 2>nul && set "PYTHON_EXE=py"
+if "%PYTHON_EXE%"=="" python -c "import sys" >nul 2>nul && set "PYTHON_EXE=python"
+if "%PYTHON_EXE%"=="" (
+    for /d %%D in ("%LOCALAPPDATA%\Programs\Python\Python3*") do if exist "%%D\python.exe" set "PYTHON_EXE=%%D\python.exe"
+)
+if "%PYTHON_EXE%"=="" (
+    for /d %%D in ("C:\Program Files\Python3*") do if exist "%%D\python.exe" set "PYTHON_EXE=%%D\python.exe"
+)
+
 if exist "%~dp0scripts\license_manager.py" (
-    python "%~dp0scripts\license_manager.py" --silent-check >nul 2>nul
+    if "%PYTHON_EXE%"=="" (
+        echo [!] Chua tim thay Python! Vui long chay cai_dat_tu_dong.bat truoc.
+        pause
+        exit /b 1
+    )
+    "%PYTHON_EXE%" "%~dp0scripts\license_manager.py" --silent-check >nul 2>nul
     if errorlevel 1 (
         echo.
         echo ====================================================================
@@ -23,21 +38,14 @@ if exist "%~dp0scripts\license_manager.py" (
     )
 )
 
-set "TARGET_DIR=%USERPROFILE%\.gemini\config\skills\tham-dinh-sang-kien-kinh-nghiem"
-
-echo [*] Dang tao thu muc skill tren may tinh...
-if not exist "%TARGET_DIR%" mkdir "%TARGET_DIR%"
-
-echo [*] Dang sao chep toan bo file skill vao Antigravity (ho tro 100%% Unicode tieng Viet)...
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$src = (Get-Item -LiteralPath '%~dp0').FullName; $dst = '%TARGET_DIR%'; if (!(Test-Path $dst)) { New-Item -ItemType Directory -Path $dst -Force | Out-Null }; $items = Get-ChildItem -LiteralPath $src | Where-Object { $_.Name -notin @('__pycache__', '.git') } | Select-Object -ExpandProperty FullName; Copy-Item -LiteralPath $items -Destination $dst -Recurse -Force" >nul 2>&1
-
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$srcLic = Join-Path '%~dp0' 'license.key'; $dstLic = Join-Path '%TARGET_DIR%' 'license.key'; $usrLic = Join-Path $env:USERPROFILE '.gemini\license.key'; if (Test-Path -LiteralPath $srcLic) { Copy-Item -LiteralPath $srcLic -Destination $dstLic -Force -ErrorAction SilentlyContinue; Copy-Item -LiteralPath $srcLic -Destination $usrLic -Force -ErrorAction SilentlyContinue }" >nul 2>&1
+echo [*] Dang dong bo skill vao ca hai thu muc Antigravity (.gemini\config va .gemini\antigravity)...
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$src = (Get-Item -LiteralPath '%~dp0').FullName; $targets = @((Join-Path $env:USERPROFILE '.gemini\config\skills\tham-dinh-sang-kien-kinh-nghiem'), (Join-Path $env:USERPROFILE '.gemini\antigravity\skills\tham-dinh-sang-kien-kinh-nghiem')); $cands = @((Join-Path '%~dp0' 'license.key'), (Join-Path $env:USERPROFILE '.gemini\license.key'), (Join-Path $env:USERPROFILE '.gemini\config\skills\tham-dinh-sang-kien-kinh-nghiem\license.key'), (Join-Path $env:USERPROFILE '.gemini\antigravity\skills\tham-dinh-sang-kien-kinh-nghiem\license.key')); $srcLic = $cands | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1; foreach ($dst in $targets) { if (!(Test-Path $dst)) { New-Item -ItemType Directory -Path $dst -Force | Out-Null }; $items = Get-ChildItem -LiteralPath $src | Where-Object { $_.Name -notin @('__pycache__', '.git') } | Select-Object -ExpandProperty FullName; Copy-Item -LiteralPath $items -Destination $dst -Recurse -Force; if ($srcLic) { Copy-Item -LiteralPath $srcLic -Destination (Join-Path $dst 'license.key') -Force -ErrorAction SilentlyContinue } }; if ($srcLic) { Copy-Item -LiteralPath $srcLic -Destination (Join-Path $env:USERPROFILE '.gemini\license.key') -Force -ErrorAction SilentlyContinue }" >nul 2>&1
 
 echo.
 echo ====================================================================
-echo   🎉 [HOÀN TẤT] ĐÃ NẠP SKILL THẨM ĐỊNH SKKN VÀO ANTIGRAVITY!
+echo   [HOAN TAT] DA NAP SKILL THAM DINH SKKN VAO ANTIGRAVITY!
 echo.
-echo   Thầy/Cô mở Antigravity và nhắn: "Tôi muốn thẩm định SKKN..."
+echo   Thay/Co mo Antigravity va nhan: "Toi muon tham dinh SKKN..."
 echo ====================================================================
 echo.
 pause
