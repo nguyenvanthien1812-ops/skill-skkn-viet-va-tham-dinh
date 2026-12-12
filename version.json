@@ -1,12 +1,16 @@
 {
   "name": "skill-skkn-viet-va-tham-dinh",
-  "version": "4.1.2",
-  "release_date": "2026-12-06",
+  "version": "4.1.3",
+  "release_date": "2026-12-12",
   "description": "Bộ đôi Skill Viết Sáng kiến kinh nghiệm đạt Loại A & Thẩm định SKKN 65 Tiêu chí Vàng v4.0 (Chuẩn pháp lý 2026, đa Sở địa phương --guide-doc, khanh_hoa_2026, MathType OLE, Auto-Updater & Chat 1-câu).",
   "author": "Nguyễn Văn Thiện",
   "github_user": "nguyenvanthien1812-ops",
   "github_repo": "skill-skkn-viet-va-tham-dinh",
   "changelog": {
+    "4.1.3": [
+      "Cho phép cập nhật bản mới từ GitHub (updater.py & Bước 0B) kể cả khi license_manager.py bản cũ bị lỗi; sau khi cập nhật tự động kiểm tra, xác minh và đồng bộ bản quyền bằng license_manager.py mới.",
+      "Sửa sync_skill_to_antigravity & get_license_token để chỉ chọn và đồng bộ key hợp lệ tốt nhất, tuyệt đối không chép đè key sai máy."
+    ],
     "4.1.2": [
       "Tự động nhận diện Python (py/python/LocalAppData) trong VIET_SKKN.bat, THAM_DINH_SKKN.bat và NAP_VAO_ANTIGRAVITY.bat để giáo viên nhấp đúp chạy được ngay trên mọi máy Windows.",
       "Đồng bộ kép hai thư mục Antigravity (.gemini/config và .gemini/antigravity) khi nạp skill và đồng bộ danh sách thu hồi bản quyền (revoked.json) xuyên suốt 2 kho."

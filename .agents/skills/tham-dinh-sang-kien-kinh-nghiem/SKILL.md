@@ -18,13 +18,14 @@ Khi nhận được **BẤT KỲ YÊU CẦU NÀO** liên quan đến thẩm đ�
 2. Nếu trả về exit code `0` (`HỢP LỆ`): **LẬP TỨC THỰC HIỆN YÊU CẦU NGAY**, không báo lỗi hay hỏi lại bản quyền.
 3. Nếu và chỉ nếu kiểm tra thất bại (chưa kích hoạt hoặc sai mã máy): **DỪNG NGAY** và chỉ hiển thị hướng dẫn chạy `LAY_MA_MAY.bat` → nhận Key → chạy `KICH_HOAT_BAN_QUYEN.bat`.
 
-### 🔄 BƯỚC 0B: TỰ ĐỘNG CẬP NHẬT BẰNG LỜI NÓI (VẪN BẮT BUỘC BẢN QUYỀN)
-Khi giáo viên nhắn yêu cầu cập nhật (ví dụ: *"Cập nhật cho tôi tính năng từ repo https://github.com/nguyenvanthien1812-ops/skill-skkn-viet-va-tham-dinh"*, *"Cập nhật skill SKKN"*, *"Kiểm tra bản cập nhật mới nhất"*):
-1. **Nếu máy ĐÃ có `license.key` hợp lệ:**
-   - Chạy `python "<DUONG_DAN_SKILL>/scripts/updater.py" --check-only` để đọc phiên bản hiện tại và danh sách thay đổi mới nhất trên GitHub.
-   - Chạy tiếp `python "<DUONG_DAN_SKILL>/scripts/updater.py" --yes` (hoặc `--force` nếu người dùng yêu cầu tải lại dù cùng phiên bản) để tự động tải ZIP từ `nguyenvanthien1812-ops/skill-skkn-viet-va-tham-dinh`, **giữ nguyên 100% `license.key`** và đồng bộ lại cả 2 skill vào Antigravity mà không treo bàn phím.
-2. **Nếu máy CHƯA có `license.key` (hoặc bị chặn bản quyền khi chạy `updater.py`):**
-   - Dừng ngay việc cập nhật tự động qua `updater.py`, thông báo rõ máy cần kích hoạt bản quyền RSA theo mã máy trước khi sử dụng. Nếu giáo viên cài lần đầu từ kho Public, chỉ hướng dẫn tải gói nguồn + chạy `CAI_DAT_TU_DONG.bat` + `LAY_MA_MAY.bat` gửi mã máy cho Tác giả nhận Key rồi chạy `KICH_HOAT_BAN_QUYEN.bat` — tuyệt đối không bỏ qua kiểm tra bản quyền.
+### 🔄 BƯỚC 0B: TỰ ĐỘNG CẬP NHẬT & ĐỒNG BỘ BẢN QUYỀN BẰNG LỜI NÓI
+Khi giáo viên nhắn yêu cầu cập nhật (ví dụ: *"Cập nhật cho tôi tính năng từ repo https://github.com/nguyenvanthien1812-ops/skill-skkn-viet-va-tham-dinh"*, *"Cập nhật skill SKKN"*, *"Cập nhật phiên bản mới"*, *"Kiểm tra bản cập nhật mới nhất"*):
+1. **Cho phép cập nhật mã nguồn mới nhất từ GitHub trước** (kể cả khi `license_manager.py` bản cũ trên máy đang báo lỗi):
+   - Chạy `python "<DUONG_DAN_SKILL>/scripts/updater.py" --yes` (hoặc `--force` nếu người dùng yêu cầu tải lại dù cùng phiên bản; nếu `updater.py` bản cũ bị lỗi bản quyền chặn, tải trực tiếp ZIP từ `https://github.com/nguyenvanthien1812-ops/skill-skkn-viet-va-tham-dinh/archive/refs/heads/main.zip` giải nén đè nhưng **giữ nguyên `license.key`**).
+2. **Tự động kiểm tra & kích hoạt/đồng bộ bản quyền ngay sau khi cập nhật:**
+   - Chạy `python "<DUONG_DAN_SKILL>/scripts/license_manager.py" --check` bằng bản vừa tải về.
+   - Nếu hợp lệ: báo đã cập nhật và kích hoạt bản quyền thành công.
+   - Nếu chưa có `license.key` hợp lệ trên máy: chạy `python "<DUONG_DAN_SKILL>/scripts/license_manager.py" --machine-id`, hiển thị Mã máy và hướng dẫn gửi Mã máy cho Tác giả nhận Key rồi dán vào khung chat hoặc chạy `KICH_HOAT_BAN_QUYEN.bat` — tuyệt đối không bỏ qua kiểm tra bản quyền cho các tác vụ SKKN.
 
 ---
 

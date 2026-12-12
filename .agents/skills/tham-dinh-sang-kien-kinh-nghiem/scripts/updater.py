@@ -26,23 +26,6 @@ try:
 except Exception:
     pass
 
-
-def _require_license():
-    try:
-        _cur = os.path.dirname(os.path.abspath(__file__))
-        if _cur not in sys.path:
-            sys.path.insert(0, _cur)
-        import license_manager
-        return license_manager.require_valid_license()
-    except ImportError:
-        raise PermissionError(
-            "LOI BAN QUYEN: Khong tim thay he thong xac minh ban quyen (license_manager.py).\n"
-            "Vui long kich hoat ban quyen truoc khi cap nhat. Lien he tac gia de duoc ho tro."
-        )
-
-
-_require_license()
-
 SCRIPT_DIR = Path(__file__).resolve().parent
 SKILL_DIR = SCRIPT_DIR.parent
 ROOT_DIR = (
@@ -258,7 +241,7 @@ def main():
     for item in remote_data.get("changelog", {}).get(remote_ver, []):
         print(f"    + {item}")
 
-    if not (args.force or args.yes):
+    if not (args.force or args.yes) and sys.stdin.isatty():
         confirm = input("\n  Cập nhật ngay bây giờ? [Y/n] (Nhấn Enter để đồng ý): ").strip().upper()
         if confirm and confirm not in ("Y", "YES"):
             print("  Đã hủy tiến trình cập nhật.")
@@ -267,36 +250,43 @@ def main():
     updated_files, skipped_files = download_zip_and_update(zip_url)
     print(f"\n[✓] Đã cập nhật {len(updated_files)} tệp mã nguồn và tài liệu.")
 
-    # Kiểm tra lại thu hồi bản quyền sau cập nhật (an toàn, chỉ xóa key bị thu hồi)
+    # Kiểm tra & tự động kích hoạt bản quyền bằng license_manager vừa cập nhật
     try:
+        if str(SCRIPT_DIR) not in sys.path:
+            sys.path.insert(0, str(SCRIPT_DIR))
         if "license_manager" in sys.modules:
             importlib.reload(sys.modules["license_manager"])
         import license_manager as _lm
         for _lp in _lm.get_all_license_paths():
-            if not _lp.exists():
+            try:
+                if not _lp.exists():
+                    continue
+                _raw = _lp.read_text(encoding="utf-8").strip()
+                _parts = _raw.split(".")
+                if len(_parts) == 2:
+                    _payload = json.loads(base64.urlsafe_b64decode(_parts[0] + "==").decode("utf-8"))
+                    _lid = _payload.get("license_id", "")
+                    if _lid and _lid in _lm.HARDCODED_REVOKED_IDS:
+                        print("\n*** BAN QUYEN NAY DA BI TAC GIA THU HOI VINH VIEN ***")
+                        _lp.unlink(missing_ok=True)
+            except Exception:
                 continue
-            _raw = _lp.read_text(encoding="utf-8").strip()
-            _parts = _raw.split(".")
-            if len(_parts) == 2:
-                _payload = json.loads(base64.urlsafe_b64decode(_parts[0] + "==").decode("utf-8"))
-                _lid = _payload.get("license_id", "")
-                if _lid and _lid in _lm.HARDCODED_REVOKED_IDS:
-                    print("\n*** BAN QUYEN NAY DA BI TAC GIA THU HOI VINH VIEN ***")
-                    for _lp2 in _lm.get_all_license_paths():
-                        try:
-                            if _lp2.exists():
-                                _lp2.unlink(missing_ok=True)
-                        except Exception:
-                            pass
-                    sys.exit(1)
-            break
+
+        is_valid, payload, lic_err = _lm.check_current_license()
+        _sync_both_skills_to_global()
+        if is_valid:
+            print("  [✓] TỰ ĐỘNG KIỂM TRA & KÍCH HOẠT BẢN QUYỀN THÀNH CÔNG!")
+            print(f"      • Chủ sở hữu : {payload.get('name', '')} ({payload.get('email', '')})")
+            print(f"      • Hết hạn    : {'VĨNH VIỄN' if _lm.is_lifetime_payload(payload) else payload.get('expiry', '')}")
+        else:
+            print("  [!] Đã cập nhật mã nguồn mới nhất, nhưng chưa có bản quyền hợp lệ trên máy:")
+            print(f"      {lic_err}")
+            print(f"      Machine ID hiện tại: {_lm.get_machine_id()}")
     except (SystemExit, KeyboardInterrupt):
         raise
-    except Exception:
-        pass
-
-    _sync_both_skills_to_global()
-    print("  [✓] Đã đồng bộ cả 2 skill SKKN & giữ nguyên bản quyền vào Google Antigravity!")
+    except Exception as _e:
+        _sync_both_skills_to_global()
+        print(f"  [!] Cảnh báo kiểm tra bản quyền sau cập nhật: {_e}")
 
     if skipped_files:
         print(f"[i] Đã bảo toàn {len(skipped_files)} tệp bảo mật/cá nhân.")

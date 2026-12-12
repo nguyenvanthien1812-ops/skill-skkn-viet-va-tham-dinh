@@ -178,6 +178,9 @@ def get_all_license_paths(include_cwd: bool = True) -> list[Path]:
         paths.append(user_home / ".gemini" / "antigravity" / "skills" / SKILL_NAME / "license.key")
         paths.append(user_home / ".gemini" / "license.key")
         if include_cwd:
+            paths.append(user_home / ".gemini" / "config" / "license.key")
+            paths.append(user_home / ".gemini" / "config" / "skills" / "license.key")
+            paths.append(user_home / ".gemini" / "config" / "skills" / "tao-slide-bai-giang" / "license.key")
             for sname in ALL_SKILL_NAMES:
                 if sname != SKILL_NAME:
                     paths.append(user_home / ".gemini" / "config" / "skills" / sname / "license.key")
@@ -494,20 +497,27 @@ def verify_license_key(license_key: str) -> tuple[bool, dict, str]:
 
 
 def get_license_token() -> str:
-    """Lấy chuỗi license key raw từ bất kỳ vị trí hợp lệ nào."""
-    for p in get_all_license_paths():
-        if p.exists():
-            try:
-                t = p.read_text(encoding="utf-8").strip()
-                if t:
-                    return t
-            except Exception:
+    """Lấy chuỗi license key HỢP LỆ TỐT NHẤT trên máy (không trả về key sai máy / hết hạn / thu hồi)."""
+    valid_tokens = []
+    for p in get_all_license_paths(include_cwd=True):
+        if not p.exists():
+            continue
+        try:
+            t = p.read_text(encoding="utf-8").strip()
+            if not t:
                 continue
+            ok, payload, _ = verify_license_key(t)
+            if ok and payload.get("license_id", "") not in HARDCODED_REVOKED_IDS:
+                valid_tokens.append((_score_valid_payload(payload), t))
+        except Exception:
+            continue
+    if valid_tokens:
+        return max(valid_tokens, key=lambda x: x[0])[1]
     return ""
 
 
 def sync_skill_to_antigravity(license_content: str = None):
-    """Tự động đồng bộ toàn bộ file skill & license.key vào cả config và antigravity global skills."""
+    """Tự động đồng bộ toàn bộ file skill & license.key (nếu hợp lệ) vào cả config và antigravity global skills."""
     try:
         import shutil
         targets = [
@@ -518,7 +528,7 @@ def sync_skill_to_antigravity(license_content: str = None):
             target_dir.mkdir(parents=True, exist_ok=True)
             if SKILL_DIR.resolve() != target_dir.resolve():
                 for item in SKILL_DIR.iterdir():
-                    if item.name.startswith(".") or item.name in {"__pycache__", "test_output_figures", "dist"}:
+                    if item.name.startswith(".") or item.name in {"__pycache__", "test_output_figures", "dist", "license.key"}:
                         continue
                     dest = target_dir / item.name
                     try:
@@ -653,8 +663,15 @@ def check_current_license() -> tuple[bool, dict, str]:
 
     if valid_candidates:
         best_score, found_key, found_payload, _ = max(valid_candidates, key=lambda x: x[0])
-        # Tự động đồng bộ key tốt nhất vào các vị trí cố định (không ghi ra workspace cwd lạ)
-        for p in get_all_license_paths(include_cwd=False):
+        # Tự động đồng bộ key tốt nhất vào các vị trí cố định + thư mục skill trong workspace hiện tại (nếu có)
+        sync_targets = list(get_all_license_paths(include_cwd=False))
+        try:
+            cwd_skill_dir = Path.cwd().resolve() / ".agents" / "skills" / SKILL_NAME
+            if cwd_skill_dir.exists():
+                sync_targets.append(cwd_skill_dir / "license.key")
+        except Exception:
+            pass
+        for p in sync_targets:
             try:
                 if not p.exists() or p.read_text(encoding="utf-8").strip() != found_key:
                     p.parent.mkdir(parents=True, exist_ok=True)
